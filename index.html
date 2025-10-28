@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Barber Studio 💈</title>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#0f0f0f; color:white; overflow-x:hidden; }
+
+    /* Hero con video */
+    header {
+      position: relative;
+      height: 100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:#ffd700;
+      overflow:hidden;
+    }
+    header video {
+      position:absolute;
+      top:0; left:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:-1;
+      opacity:0.5;
+    }
+    header h1 { font-size:4em; letter-spacing:2px; z-index:1; }
+    header p { font-size:1.3em; margin-top:10px; z-index:1; color:#f5f5f5; }
+
+    /* Servicios */
+    .servicios { text-align:center; padding:60px 20px; background:#1a1a1a; }
+    .servicios h2 { color:#ffd700; font-size:32px; margin-bottom:40px; }
+    .servicios .contenedor { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+    .servicio {
+      background: rgba(255,255,255,0.05);
+      border-radius:15px;
+      padding:25px;
+      transition: transform 0.3s ease, background 0.3s;
+    }
+    .servicio:hover { transform: translateY(-5px); background: rgba(255,215,0,0.1); }
+    .servicio i { font-size:40px; color:#ffd700; margin-bottom:15px; }
+
+    /* Galería */
+    .galeria { padding:60px 20px; text-align:center; }
+    .galeria h2 { color:#ffd700; margin-bottom:40px; }
+    .galeria img { width:100%; max-width:300px; border-radius:10px; margin:10px; transition: transform 0.3s; }
+    .galeria img:hover { transform: scale(1.05); }
+
+    /* Cita */
+    .cita { background: linear-gradient(135deg, #000, #4b2c0a); text-align:center; padding:60px 20px; }
+    .cita h2 { color:#ffd700; margin-bottom:20px; }
+    .cita a {
+      display:inline-block;
+      background:#ffd700;
+      color:#000;
+      padding:15px 30px;
+      border-radius:30px;
+      text-decoration:none;
+      font-weight:bold;
+      transition: background 0.3s;
+    }
+    .cita a:hover { background:#cfa500; }
+
+    /* Ubicación */
+    .ubicacion { text-align:center; padding:60px 20px; background:#111; }
+    .ubicacion h2 { color:#ffd700; margin-bottom:20px; }
+    iframe { width:100%; max-width:600px; height:300px; border:none; border-radius:10px; }
+
+    /* Footer */
+    footer { text-align:center; padding:30px 20px; background:#000; color:#ccc; }
+    .redes a { color:#ffd700; font-size:24px; margin:0 10px; text-decoration:none; transition: transform 0.3s; }
+    .redes a:hover { transform: scale(1.2); }
+
+    /* Música */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ffd700;
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+      z-index: 999;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+
+    @media(max-width:420px){ header h1{font-size:2.5em;} header p{font-size:1em;} }
+  </style>
+</head>
+<body>
+
+  <!-- Música -->
+  <audio id="bg-music" autoplay loop muted>
+    <source src="mp3/barber.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="music-btn"><i class="fa-solid fa-music"></i></button>
+
+  <!-- Hero con video -->
+  <header data-aos="fade-down" data-aos-duration="1500">
+    <video autoplay muted loop>
+      <source src="mp4/1478298_People_Business_3840x2160.mp4" type="video/mp4">
+    </video>
+    <h1>Elite Barber Studio</h1>
+    <p>Estilo, precisión y actitud 💈</p>
+  </header>
+
+  <!-- Servicios -->
+  <section class="servicios" data-aos="fade-up" data-aos-duration="1500">
+    <h2>Nuestros Servicios</h2>
+    <div class="contenedor">
+      <div class="servicio" data-aos="fade-right" data-aos-duration="1200"><i class="fa-solid fa-scissors"></i><h3>Corte Clásico</h3><p>Estilo tradicional con un toque moderno.</p></div>
+      <div class="servicio" data-aos="fade-up" data-aos-duration="1200"><i class="fa-solid fa-beard"></i><h3>Perfilado de Barba</h3><p>Barba perfecta con técnicas profesionales.</p></div>
+      <div class="servicio" data-aos="fade-left" data-aos-duration="1200"><i class="fa-solid fa-spray-can"></i><h3>Color y Diseño</h3><p>Diseños personalizados y tintes de calidad.</p></div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="galeria" data-aos="fade-up" data-aos-duration="1500">
+    <h2>Galería de Estilos</h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwdfvCepNsi_lMi-c-XxbYXve9-RaynwWTMA&s" alt="Corte 1" data-aos="zoom-in" data-aos-duration="1200">
+    <img src="https://modaellos.com/wp-content/uploads/2019/01/cortes-de-pelo-degradado-para-hombre-2020-LARGO-FOTOS-con-raya-peinado-de-lado-estilo-hipster.jpg" alt="Corte 2" data-aos="zoom-in" data-aos-duration="1200">
+    <img src="https://i.pinimg.com/originals/fb/a2/98/fba298705f76bae2abf518bf904160b8.jpg" alt="Corte 3" data-aos="zoom-in" data-aos-duration="1200">
+  </section>
+
+  <!-- Cita -->
+  <section class="cita" data-aos="fade-up" data-aos-duration="1500">
+    <h2>Agenda tu cita</h2>
+    <a href="https://wa.me/5215555555555?text=Hola%20quiero%20agendar%20una%20cita%20en%20Elite%20Barber%20Studio" target="_blank"><i class="fab fa-whatsapp"></i> Reservar por WhatsApp</a>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="ubicacion" data-aos="fade-up" data-aos-duration="1500">
+    <h2>Ubicación</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.8065922257024!2d-99.142404!3d19.423379!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f8a482d0f32b%3A0xf6064b10eae42af3!2sCentro%20Hist%C3%B3rico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1698353456789!5m2!1ses!2smx" allowfullscreen=""></iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up" data-aos-duration="1500">
+    <p>© 2025 Elite Barber Studio | Todos los derechos reservados</p>
+    <div class="redes">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Control de música
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let playing = false;
+    window.addEventListener('load', () => { music.muted=false; music.play().catch(()=>console.log('Autoplay bloqueado')); });
+    musicBtn.addEventListener('click', () => {
+      if(playing){ music.pause(); musicBtn.innerHTML='<i class="fa-solid fa-play"></i>'; }
+      else { music.play(); musicBtn.innerHTML='<i class="fa-solid fa-pause"></i>'; }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>
